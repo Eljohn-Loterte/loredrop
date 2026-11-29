@@ -1,10 +1,20 @@
 const progressFill = document.getElementById("progressFill");
 const headerChapter = document.getElementById("headerChapter");
 const themeToggle = document.getElementById("themeToggle");
+const memePlayer = document.getElementById("memePlayer");
+const memeToggle = document.getElementById("memeToggle");
+const memeSoundToggle = document.getElementById("memeSoundToggle");
 const chapters = Array.from(document.querySelectorAll("[data-chapter-label]"));
 
 let lastLabel = "";
 let isTransitioning = false;
+let ytPlayer = null;
+let isMuted = true;
+let userInteractedSound = false;
+
+if (memePlayer) {
+  memePlayer.dataset.muted = "true";
+}
 
 function updateScrollUI() {
   const scrollTop = window.scrollY;
@@ -57,7 +67,7 @@ function applyTheme(theme) {
   }
 }
 
-function toggleThemeWithCircle(event) {
+function toggleThemeWithCircle() {
   if (isTransitioning) return;
 
   const currentTheme =
@@ -135,6 +145,124 @@ function toggleThemeWithCircle(event) {
       isTransitioning = false;
     }, 180);
   }, 500);
+}
+
+function setVideoMuted(muted) {
+  isMuted = muted;
+  if (memePlayer) {
+    memePlayer.dataset.muted = muted ? "true" : "false";
+  }
+  if (memeSoundToggle) {
+    const label = muted ? "Unmute video" : "Mute video";
+    memeSoundToggle.setAttribute("aria-label", label);
+    memeSoundToggle.setAttribute("title", label);
+  }
+  if (ytPlayer && typeof ytPlayer.mute === "function") {
+    if (muted) {
+      ytPlayer.mute();
+    } else {
+      ytPlayer.unMute();
+      ytPlayer.playVideo();
+    }
+  }
+}
+
+function initMemeVideo() {
+  const slot = document.getElementById("ytMemeSlot");
+  const frame = document.getElementById("memeFrame");
+  if (!slot || !frame) return;
+
+  if (window.location.protocol === "file:") {
+    frame.innerHTML =
+      '<div class="meme-file-note">Open over localhost or HTTPS (GitHub Pages / Vercel) to play video</div>';
+    return;
+  }
+
+  if (!window.YT || typeof window.YT.Player !== "function") return;
+
+  ytPlayer = new window.YT.Player("ytMemeSlot", {
+    videoId: "i0M4ARe9v0Y",
+    playerVars: {
+      autoplay: 1,
+      mute: 1,
+      loop: 1,
+      playlist: "i0M4ARe9v0Y",
+      controls: 0,
+      disablekb: 1,
+      fs: 0,
+      iv_load_policy: 3,
+      playsinline: 1,
+      rel: 0,
+      origin: window.location.origin,
+    },
+    events: {
+      onReady: (event) => {
+        const iframe = event.target.getIframe();
+        if (iframe) {
+          iframe.setAttribute(
+            "referrerpolicy",
+            "strict-origin-when-cross-origin"
+          );
+          iframe.setAttribute(
+            "allow",
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          );
+        }
+        event.target.mute();
+        event.target.playVideo();
+      },
+      onStateChange: (event) => {
+        if (
+          event.data === window.YT.PlayerState.PAUSED ||
+          event.data === window.YT.PlayerState.ENDED
+        ) {
+          event.target.playVideo();
+        }
+      },
+    },
+  });
+}
+
+window.onYouTubeIframeAPIReady = initMemeVideo;
+
+if (window.YT && typeof window.YT.Player === "function") {
+  initMemeVideo();
+} else if (window.location.protocol === "file:") {
+  initMemeVideo();
+}
+
+// Unmute automatically on the first tap/click anywhere unless user toggled sound manually
+function handleFirstTapUnmute(event) {
+  if (userInteractedSound) return;
+  if (
+    memeSoundToggle &&
+    (event.target === memeSoundToggle || memeSoundToggle.contains(event.target))
+  ) {
+    return;
+  }
+  userInteractedSound = true;
+  if (ytPlayer) {
+    setVideoMuted(false);
+  }
+}
+
+document.addEventListener("pointerdown", handleFirstTapUnmute, { once: true });
+
+if (memeSoundToggle) {
+  memeSoundToggle.addEventListener("click", () => {
+    userInteractedSound = true;
+    setVideoMuted(!isMuted);
+  });
+}
+
+if (memeToggle && memePlayer) {
+  memeToggle.addEventListener("click", () => {
+    const isCollapsed = memePlayer.classList.toggle("collapsed");
+    memeToggle.textContent = isCollapsed ? "▶" : "×";
+    const label = isCollapsed ? "Show video" : "Hide video";
+    memeToggle.setAttribute("aria-label", label);
+    memeToggle.setAttribute("title", label);
+  });
 }
 
 try {

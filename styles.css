@@ -277,7 +277,7 @@ html[data-theme="light"] .icon-moon {
 
 /* Story Chapters */
 .story-body {
-  padding: 12px 22px 92px;
+  padding: 12px 22px 136px;
 }
 
 .chapter {
@@ -432,4 +432,119 @@ html[data-theme="light"] .icon-moon {
   font-size: clamp(2rem, 8vw, 2.5rem);
   letter-spacing: 0.08em;
   margin-bottom: 0;
+}
+
+/* Floating Bottom-Left Mini Video */
+.meme-player {
+  position: fixed;
+  bottom: 12px;
+  left: 12px;
+  z-index: 40;
+  width: min(168px, 42vw);
+  max-height: 30vh;
+  background-color: var(--bg);
+  border: 1px solid var(--fg);
+  border-radius: 0;
+}
+
+.meme-player.collapsed {
+  width: auto;
+}
+
+.meme-player.collapsed .meme-frame {
+  display: none;
+}
+
+.meme-controls {
+  position: absolute;
+  top: -22px;
+  left: -1px;
+  display: flex;
+  align-items: center;
+}
+
+.meme-btn {
+  width: 22px;
+  height: 22px;
+  border: 1px solid var(--fg);
+  border-bottom: none;
+  border-radius: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-ui);
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.meme-btn + .meme-btn {
+  border-left: none;
+}
+
+.meme-player[data-muted="true"] .icon-muted {
+  display: block;
+}
+
+.meme-player[data-muted="true"] .icon-sound {
+  display: none;
+}
+
+.meme-player[data-muted="false"] .icon-muted {
+  display: none;
+}
+
+.meme-player[data-muted="false"] .icon-sound {
+  display: block;
+}
+
+.meme-player.collapsed .meme-controls {
+  position: static;
+}
+
+.meme-player.collapsed .meme-btn {
+  border-bottom: 1px solid var(--fg);
+  width: 30px;
+  height: 30px;
+  font-size: 0.78rem;
+}
+
+.meme-player.collapsed #memeSoundToggle {
+  display: none;
+}
+
+.meme-frame {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 30vh;
+  background-color: #000000;
+  overflow: hidden;
+}
+
+.meme-frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  pointer-events: none;
+}
+
+.meme-file-note {
+  width: 100%;
+  height: 100%;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font-family: var(--font-ui);
+  font-size: 0.68rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--fg-muted);
+  background-color: var(--bg);
 }

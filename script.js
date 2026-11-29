@@ -3,6 +3,7 @@ const headerChapter = document.getElementById("headerChapter");
 const themeToggle = document.getElementById("themeToggle");
 const memePlayer = document.getElementById("memePlayer");
 const memeToggle = document.getElementById("memeToggle");
+const memeVideo = document.getElementById("memeVideo");
 const chapters = Array.from(document.querySelectorAll("[data-chapter-label]"));
 
 let lastLabel = "";
@@ -139,6 +140,21 @@ function toggleThemeWithCircle() {
   }, 500);
 }
 
+if (memeVideo) {
+  const keepPlaying = () => {
+    if (!memePlayer || !memePlayer.classList.contains("collapsed")) {
+      memeVideo.play().catch(() => {});
+    }
+  };
+
+  memeVideo.addEventListener("pause", keepPlaying);
+  memeVideo.addEventListener("ended", keepPlaying);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) keepPlaying();
+  });
+  keepPlaying();
+}
+
 if (memeToggle && memePlayer) {
   memeToggle.addEventListener("click", () => {
     const isCollapsed = memePlayer.classList.toggle("collapsed");
@@ -146,6 +162,9 @@ if (memeToggle && memePlayer) {
     const label = isCollapsed ? "Show video" : "Hide video";
     memeToggle.setAttribute("aria-label", label);
     memeToggle.setAttribute("title", label);
+    if (!isCollapsed && memeVideo) {
+      memeVideo.play().catch(() => {});
+    }
   });
 }
 

@@ -312,14 +312,16 @@
       ×
     </button>
     <div class="meme-frame" id="memeFrame">
-      <iframe
-        src="https://www.youtube.com/embed/i0M4ARe9v0Y?si=tSsjuALVFUCkOYek&autoplay=1&mute=1&loop=1&playlist=i0M4ARe9v0Y&playsinline=1"
-        title="YouTube video player"
-        frameborder="0"
-        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-        referrerpolicy="strict-origin-when-cross-origin"
-        allowfullscreen
-      ></iframe>
+      <video
+        id="memeVideo"
+        src="videoplayback.mp4"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        disablepictureinpicture
+      ></video>
     </div>
   </aside>
 

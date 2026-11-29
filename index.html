@@ -302,60 +302,27 @@
 
   <!-- Floating Bottom-Left Mini Video (Meme) -->
   <aside class="meme-player" id="memePlayer" aria-label="Video player">
-    <div class="meme-controls">
-      <button
-        type="button"
-        class="meme-btn"
-        id="memeSoundToggle"
-        aria-label="Unmute video"
-        title="Unmute video"
-      >
-        <svg
-          class="icon-muted"
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="square"
-          aria-hidden="true"
-        >
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <line x1="23" y1="9" x2="17" y2="15"></line>
-          <line x1="17" y1="9" x2="23" y2="15"></line>
-        </svg>
-        <svg
-          class="icon-sound"
-          width="12"
-          height="12"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          stroke-width="2"
-          stroke-linecap="square"
-          aria-hidden="true"
-        >
-          <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-        </svg>
-      </button>
-      <button
-        type="button"
-        class="meme-btn"
-        id="memeToggle"
-        aria-label="Hide video"
-        title="Hide video"
-      >
-        ×
-      </button>
-    </div>
+    <button
+      type="button"
+      class="meme-toggle"
+      id="memeToggle"
+      aria-label="Hide video"
+      title="Hide video"
+    >
+      ×
+    </button>
     <div class="meme-frame" id="memeFrame">
-      <div id="ytMemeSlot"></div>
+      <iframe
+        src="https://www.youtube.com/embed/i0M4ARe9v0Y?si=tSsjuALVFUCkOYek&autoplay=1&mute=1&loop=1&playlist=i0M4ARe9v0Y&playsinline=1"
+        title="YouTube video player"
+        frameborder="0"
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerpolicy="strict-origin-when-cross-origin"
+        allowfullscreen
+      ></iframe>
     </div>
   </aside>
 
   <script src="script.js"></script>
-  <script src="https://www.youtube.com/iframe_api"></script>
 </body>
 </html>

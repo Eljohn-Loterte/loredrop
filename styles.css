@@ -1,14 +1,23 @@
-:root {
-  --black: #000000;
-  --white: #ffffff;
-  --white-soft: rgba(255, 255, 255, 0.9);
-  --white-muted: rgba(255, 255, 255, 0.6);
+:root,
+html[data-theme="dark"] {
+  --bg: #000000;
+  --fg: #ffffff;
+  --fg-soft: rgba(255, 255, 255, 0.9);
+  --fg-muted: rgba(255, 255, 255, 0.6);
   --border-bw: rgba(255, 255, 255, 0.22);
 
   --font-ui: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI",
     Roboto, sans-serif;
   --font-story: "Lora", Georgia, "Times New Roman", serif;
   --story-size: 1.05rem;
+}
+
+html[data-theme="light"] {
+  --bg: #ffffff;
+  --fg: #000000;
+  --fg-soft: rgba(0, 0, 0, 0.9);
+  --fg-muted: rgba(0, 0, 0, 0.58);
+  --border-bw: rgba(0, 0, 0, 0.2);
 }
 
 body[data-size="large"] {
@@ -24,14 +33,40 @@ body[data-size="large"] {
 html {
   scroll-behavior: smooth;
   -webkit-text-size-adjust: 100%;
-  background-color: var(--black);
+  background-color: var(--bg);
 }
 
 body {
   font-family: var(--font-ui);
-  background-color: var(--black);
-  color: var(--white);
+  background-color: var(--bg);
+  color: var(--fg);
   line-height: 1.6;
+}
+
+/* View Transition Growing Circle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-old(root) {
+  z-index: 1;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
+/* Fallback Growing Circle Overlay */
+.theme-circle-fallback {
+  position: fixed;
+  z-index: 9999;
+  border-radius: 50%;
+  pointer-events: none;
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform 0.52s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.18s ease;
 }
 
 /* Sticky Black & White Header */
@@ -41,7 +76,7 @@ body {
   left: 0;
   right: 0;
   z-index: 50;
-  background-color: var(--black);
+  background-color: var(--bg);
   border-bottom: 1px solid var(--border-bw);
 }
 
@@ -52,22 +87,24 @@ body {
   padding: 0 18px;
   display: flex;
   align-items: center;
+  justify-content: space-between;
+  gap: 12px;
 }
 
 .brand {
   display: inline-flex;
   align-items: center;
-  width: 100%;
+  flex: 1;
   min-width: 0;
   text-decoration: none;
-  color: var(--white);
+  color: var(--fg);
 }
 
 .header-title {
   font-weight: 700;
   font-size: 0.95rem;
   letter-spacing: 0.02em;
-  color: var(--white);
+  color: var(--fg);
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
@@ -109,16 +146,53 @@ body {
   }
 }
 
+/* Theme Toggle Button (Strictly Black & White) */
+.theme-toggle {
+  flex-shrink: 0;
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--border-bw);
+  border-radius: 0;
+  background-color: var(--bg);
+  color: var(--fg);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.theme-toggle:active {
+  background-color: var(--fg);
+  color: var(--bg);
+}
+
+html[data-theme="dark"] .icon-sun {
+  display: block;
+}
+
+html[data-theme="dark"] .icon-moon {
+  display: none;
+}
+
+html[data-theme="light"] .icon-sun {
+  display: none;
+}
+
+html[data-theme="light"] .icon-moon {
+  display: block;
+}
+
 .progress-track {
   width: 100%;
   height: 2px;
-  background-color: var(--black);
+  background-color: var(--bg);
 }
 
 .progress-fill {
   width: 0%;
   height: 100%;
-  background-color: var(--white);
+  background-color: var(--fg);
   transition: width 0.08s linear;
 }
 
@@ -126,7 +200,7 @@ body {
 .reader-container {
   max-width: 520px;
   margin: 0 auto;
-  background-color: var(--black);
+  background-color: var(--bg);
   min-height: 100vh;
 }
 
@@ -157,7 +231,7 @@ body {
   line-height: 1.05;
   letter-spacing: 0.04em;
   text-transform: uppercase;
-  color: var(--white);
+  color: var(--fg);
   display: inline-flex;
   flex-direction: column;
   align-items: flex-start;
@@ -178,7 +252,7 @@ body {
   align-items: center;
   gap: 4px;
   text-decoration: none;
-  color: var(--white-muted);
+  color: var(--fg-muted);
   font-size: 0.85rem;
   font-weight: 700;
   letter-spacing: 0.04em;
@@ -186,7 +260,7 @@ body {
 }
 
 .scroll-cue .arrow {
-  color: var(--white);
+  color: var(--fg);
   font-size: 1.2rem;
   animation: gentleBounce 1.8s infinite;
 }
@@ -201,7 +275,7 @@ body {
   }
 }
 
-/* Story Chapters (Matching Dark Wattpad Reader Screenshot) */
+/* Story Chapters */
 .story-body {
   padding: 12px 22px 92px;
 }
@@ -213,7 +287,7 @@ body {
 
 .chapter-divider {
   text-align: center;
-  color: var(--white-muted);
+  color: var(--fg-muted);
   font-size: 0.9rem;
   letter-spacing: 0.4em;
   margin-bottom: 18px;
@@ -226,7 +300,7 @@ body {
   font-weight: 900;
   line-height: 1.18;
   letter-spacing: -0.01em;
-  color: var(--white);
+  color: var(--fg);
   margin-bottom: 22px;
   text-align: center;
 }
@@ -235,7 +309,7 @@ body {
   font-family: var(--font-story);
   font-size: var(--story-size);
   line-height: 1.72;
-  color: var(--white-soft);
+  color: var(--fg-soft);
   word-break: break-word;
 }
 
@@ -245,9 +319,9 @@ body {
 
 /* Before Reading This Note Box */
 .note-box {
-  background-color: var(--black);
+  background-color: var(--bg);
   border: 1px solid var(--border-bw);
-  border-left: 3px solid var(--white);
+  border-left: 3px solid var(--fg);
   border-radius: 0;
   padding: 18px 18px;
 }
@@ -256,7 +330,7 @@ body {
   font-family: var(--font-story);
   font-size: var(--story-size);
   line-height: 1.72;
-  color: var(--white);
+  color: var(--fg);
 }
 
 /* Digital Flowers Link Card (Black & White Only) */
@@ -268,20 +342,20 @@ body {
   gap: 12px;
   padding: 14px 16px;
   border-radius: 0;
-  background-color: var(--black);
-  border: 1.5px solid var(--white);
+  background-color: var(--bg);
+  border: 1.5px solid var(--fg);
   text-decoration: none;
-  color: var(--white);
+  color: var(--fg);
   transition: background-color 0.15s ease, color 0.15s ease;
 }
 
 .flower-link-card:active {
-  background-color: var(--white);
-  color: var(--black);
+  background-color: var(--fg);
+  color: var(--bg);
 }
 
 .flower-link-card:active .flower-url {
-  color: var(--black);
+  color: var(--bg);
 }
 
 .flower-text {
@@ -300,7 +374,7 @@ body {
 .flower-url {
   font-family: var(--font-ui);
   font-size: 0.82rem;
-  color: var(--white-muted);
+  color: var(--fg-muted);
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -330,7 +404,7 @@ body {
   font-family: var(--font-ui);
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--white-muted);
+  color: var(--fg-muted);
   text-transform: uppercase;
   letter-spacing: 0.08em;
 }
@@ -339,7 +413,7 @@ body {
   font-family: var(--font-story);
   font-size: 1.1rem;
   font-weight: 500;
-  color: var(--white);
+  color: var(--fg);
 }
 
 .special-thanks {

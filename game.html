@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Claw Machine — Mini Game</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Source+Sans+3:wght@400;600;700;800;900&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Minimal Black & White Header -->
+  <header class="reader-header" id="readerHeader">
+    <div class="header-inner">
+      <a href="index.html" class="brand" aria-label="Back to Story">
+        <span class="header-title">
+          <span class="header-base">Claw Machine</span>
+          <span class="header-chapter visible">• Mini Game</span>
+        </span>
+      </a>
+      <button
+        type="button"
+        class="theme-toggle"
+        id="themeToggle"
+        aria-label="Switch to light mode"
+        title="Switch to light mode"
+      >
+        <svg
+          class="icon-sun"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="square"
+          stroke-linejoin="miter"
+          aria-hidden="true"
+        >
+          <circle cx="12" cy="12" r="4"></circle>
+          <line x1="12" y1="2" x2="12" y2="5"></line>
+          <line x1="12" y1="19" x2="12" y2="22"></line>
+          <line x1="4.93" y1="4.93" x2="7.05" y2="7.05"></line>
+          <line x1="16.95" y1="16.95" x2="19.07" y2="19.07"></line>
+          <line x1="2" y1="12" x2="5" y2="12"></line>
+          <line x1="19" y1="12" x2="22" y2="12"></line>
+          <line x1="4.93" y1="19.07" x2="7.05" y2="16.95"></line>
+          <line x1="16.95" y1="7.05" x2="19.07" y2="4.93"></line>
+        </svg>
+        <svg
+          class="icon-moon"
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="square"
+          stroke-linejoin="miter"
+          aria-hidden="true"
+        >
+          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+        </svg>
+      </button>
+    </div>
+    <div class="progress-track" aria-hidden="true">
+      <div class="progress-fill" id="clawProgressFill"></div>
+    </div>
+  </header>
+
+  <main class="reader-container claw-container">
+    <div class="game-topbar">
+      <a href="index.html" class="game-back-link">← Back to Story</a>
+      <span class="game-unlock-count" id="unlockCount">Prizes: 0 / 8</span>
+    </div>
+
+    <!-- Arcade Claw Cabinet -->
+    <section class="claw-cabinet" aria-label="Minimalist Claw Machine">
+      <div class="claw-screen-wrap">
+        <canvas
+          id="clawCanvas"
+          width="320"
+          height="240"
+          aria-label="Pixel claw machine screen"
+        ></canvas>
+      </div>
+
+      <p class="claw-status" id="clawStatus">
+        Hold ← or → to aim, then tap DROP ↓
+      </p>
+
+      <!-- Arcade Controls (Touch + Keyboard) -->
+      <div class="claw-controls">
+        <button
+          type="button"
+          class="claw-btn claw-btn-arrow"
+          id="moveLeftBtn"
+          aria-label="Move claw left"
+        >
+          ←
+        </button>
+        <button
+          type="button"
+          class="claw-btn claw-btn-primary"
+          id="dropBtn"
+          aria-label="Drop claw"
+        >
+          DROP ↓
+        </button>
+        <button
+          type="button"
+          class="claw-btn claw-btn-arrow"
+          id="moveRightBtn"
+          aria-label="Move claw right"
+        >
+          →
+        </button>
+      </div>
+    </section>
+
+    <!-- Opened Ball / Prize Quote Card -->
+    <section class="prize-card" id="prizeCard" aria-live="polite">
+      <div class="prize-empty" id="prizeEmpty">
+        Grab a pixel cat, star, plushie, or capsule ball to open its quote.
+      </div>
+      <div class="prize-content" id="prizeContent" hidden>
+        <div class="prize-header">
+          <canvas
+            id="prizePreview"
+            width="36"
+            height="36"
+            aria-hidden="true"
+          ></canvas>
+          <div class="prize-meta">
+            <span class="prize-tag" id="prizeTag">PRIZE #1</span>
+            <h2 class="prize-name" id="prizeName">Pixel Cat</h2>
+          </div>
+        </div>
+        <p class="prize-quote" id="prizeQuote"></p>
+      </div>
+    </section>
+
+    <!-- #1 - #8 Recap Grid -->
+    <div
+      class="claw-collection-grid"
+      id="collectionGrid"
+      aria-label="Collected prizes recap"
+    ></div>
+  </main>
+
+  <script src="theme.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

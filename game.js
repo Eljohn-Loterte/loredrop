@@ -55,16 +55,16 @@ const ICONS = {
     "..#........",
     "...........",
   ],
-  syringe: [
-    "........##.",
-    ".......#.#.",
-    "......#.#..",
+  seafood: [
+    "...........",
     "....####...",
-    "...#o#o#...",
-    "..#o#o#....",
-    ".#####.....",
-    ".#..#......",
-    "#...#......",
+    "..#######..",
+    ".##o######.",
+    "##########.",
+    ".#########.",
+    "..#######.#",
+    "....####.##",
+    ".........#.",
     "...........",
     "...........",
   ],
@@ -90,25 +90,45 @@ const ICONS = {
     "#ooooooooo#",
     "###########",
   ],
-  germ: [
-    "..#.....#..",
-    ".#.#...#.#.",
+  jelly: [
+    "...#####...",
     "..#######..",
     ".##o###o##.",
-    "###########",
     ".#########.",
     "..#.#.#.#..",
-    ".#.......#.",
+    ".#..#.#..#.",
+    ".#..#.#..#.",
+    "....#.#....",
   ],
-  vial: [
-    "...#####...",
-    "....###....",
-    "...#ooo#...",
-    "...#o#o#...",
-    "...#ooo#...",
-    "...#####...",
-    "...#####...",
-    "....###....",
+  crab: [
+    ".#.......#.",
+    ".##.....##.",
+    "..#######..",
+    ".##o###o##.",
+    ".#########.",
+    "..#######..",
+    ".#.#...#.#.",
+    "#.........#",
+  ],
+  shrimp: [
+    "....####...",
+    "..######...",
+    ".##o####...",
+    ".#######...",
+    "..####.....",
+    "...####....",
+    "....###.#..",
+    ".....###...",
+  ],
+  fish: [
+    "...####....",
+    ".#######.#.",
+    "##o#######.",
+    "#########..",
+    ".#######.#.",
+    "...####....",
+    "...........",
+    "...........",
   ],
   seeds: [
     "..#######..",
@@ -158,11 +178,10 @@ const PATHS = [
   },
   {
     id: "path3",
-    short: "SYRINGE",
-    title: "The Syringe",
-    icon: "syringe",
-    phrase:
-      "You’re the cure for everything that ails my heart. Pampahighblood o pampatanggal high blood?",
+    short: "SEAFOOD",
+    title: "Seafood Catch",
+    icon: "seafood",
+    phrase: "I’m shrimply crazy about you. Rilll",
   },
 ];
 
@@ -181,7 +200,7 @@ const player = {
 
 let currentRoom = "hub"; // hub | path1 | path2 | path3
 let activePhraseId = null;
-let statusMessage = "Walk into any path: ChocoDip, Chili, or Syringe";
+let statusMessage = "Entrance — pick a blind path (Left, Up, or Right)";
 let statusLockTimer = 0;
 let lastTimestamp = 0;
 
@@ -209,13 +228,13 @@ let path2State = {
   finished: false,
 };
 
-// Path 3: Syringe lab dodge + vials
+// Path 3: Seafood swim + dodge jellyfish
 let path3State = {
-  vials: [],
+  catches: [],
   collected: 0,
-  syringeFilled: false,
+  basketReady: false,
   finished: false,
-  germs: [],
+  jellies: [],
 };
 
 function getThemeColors() {
@@ -377,15 +396,15 @@ function initPath2() {
 
 function initPath3() {
   path3State = {
-    vials: [
-      { id: 1, label: "VIAL A", x: 54, y: 78, taken: false },
-      { id: 2, label: "VIAL B", x: 266, y: 78, taken: false },
-      { id: 3, label: "VIAL C", x: 266, y: 158, taken: false },
+    catches: [
+      { id: 1, label: "FISH", sprite: "fish", x: 54, y: 78, taken: false },
+      { id: 2, label: "CRAB", sprite: "crab", x: 266, y: 78, taken: false },
+      { id: 3, label: "SHRIMP", sprite: "shrimp", x: 266, y: 158, taken: false },
     ],
     collected: 0,
-    syringeFilled: false,
+    basketReady: false,
     finished: false,
-    germs: [
+    jellies: [
       { x: 90, y: 112, minX: 40, maxX: 280, dir: 1, speed: 62 },
       { x: 230, y: 158, minX: 92, maxX: 244, dir: -1, speed: 56 },
     ],
@@ -414,7 +433,7 @@ function enterRoom(roomId) {
     setStatus("Grab SEEDS, then bring to SOIL (ACT)", 2);
   } else if (roomId === "path3") {
     initPath3();
-    setStatus("Grab 3 vials, dodge germs, then fill the Syringe!", 2);
+    setStatus("Catch 3 seafood, dodge jellyfish, pack the BASKET!", 2);
   }
 }
 
@@ -453,7 +472,7 @@ function getSolidObstacles() {
     ];
   }
   if (currentRoom === "path3") {
-    return [{ x: 40, y: 146, w: 28, h: 24 }]; // SYRINGE station
+    return [{ x: 40, y: 146, w: 28, h: 24 }]; // Seafood basket
   }
   return [];
 }
@@ -614,15 +633,15 @@ function handleInteract() {
   }
 
   if (currentRoom === "path3") {
-    // Also allow ACT to pick up nearby vial
-    for (const v of path3State.vials) {
-      if (!v.taken && distance(player.x, player.y, v.x, v.y) <= 24) {
-        v.taken = true;
+    // Also allow ACT to pick up nearby seafood
+    for (const item of path3State.catches) {
+      if (!item.taken && distance(player.x, player.y, item.x, item.y) <= 24) {
+        item.taken = true;
         path3State.collected += 1;
         setStatus(
           path3State.collected === 3
-            ? "Got all 3 vials! Fill the SYRINGE station."
-            : `Collected ${v.label} (${path3State.collected}/3)`,
+            ? "Caught all 3 seafood! Pack the BASKET."
+            : `Caught ${item.label} (${path3State.collected}/3)`,
           1.6
         );
         return;
@@ -630,14 +649,14 @@ function handleInteract() {
     }
 
     if (distance(player.x, player.y, 54, 158) <= 30) {
-      if (path3State.syringeFilled) {
-        setStatus("Syringe ready! Cross FINISH at the top!", 1.5);
+      if (path3State.basketReady) {
+        setStatus("Seafood ready! Cross FINISH at the top!", 1.5);
       } else if (path3State.collected === 3) {
-        path3State.syringeFilled = true;
-        setStatus("Syringe filled! Walk to FINISH at the top!", 2.5);
+        path3State.basketReady = true;
+        setStatus("Seafood packed! Swim to FINISH at the top!", 2.5);
       } else {
         setStatus(
-          `Collect all 3 vials first (${path3State.collected}/3).`,
+          `Catch all 3 seafood first (${path3State.collected}/3).`,
           1.5
         );
       }
@@ -710,12 +729,12 @@ function updateContextHint() {
   }
 
   if (currentRoom === "path3") {
-    if (path3State.syringeFilled) {
-      statusEl.textContent = "Syringe ready! Walk to FINISH at the top";
+    if (path3State.basketReady) {
+      statusEl.textContent = "Seafood packed! Swim to FINISH at the top";
     } else if (path3State.collected === 3) {
-      statusEl.textContent = "All vials ready! Go to SYRINGE & tap ACT";
+      statusEl.textContent = "All seafood caught! Go to BASKET & tap ACT";
     } else {
-      statusEl.textContent = `Collect 3 vials & dodge germs (${path3State.collected}/3)`;
+      statusEl.textContent = `Catch 3 seafood & dodge jellyfish (${path3State.collected}/3)`;
     }
   }
 }
@@ -811,41 +830,41 @@ function step(dt) {
       completePath("path2");
     }
   } else if (currentRoom === "path3") {
-    // Auto-pickup vials on walk-over
-    for (const v of path3State.vials) {
-      if (!v.taken && distance(player.x, player.y, v.x, v.y) <= 16) {
-        v.taken = true;
+    // Auto-pickup seafood on swim-over
+    for (const item of path3State.catches) {
+      if (!item.taken && distance(player.x, player.y, item.x, item.y) <= 16) {
+        item.taken = true;
         path3State.collected += 1;
         setStatus(
           path3State.collected === 3
-            ? "Got all 3 vials! Fill the SYRINGE station (ACT)"
-            : `Collected ${v.label} (${path3State.collected}/3)`,
+            ? "Caught all 3 seafood! Pack the BASKET (ACT)"
+            : `Caught ${item.label} (${path3State.collected}/3)`,
           1.6
         );
       }
     }
 
-    // Move germs & check collision
-    for (const germ of path3State.germs) {
-      germ.x += germ.dir * germ.speed * dt;
-      if (germ.x >= germ.maxX) {
-        germ.x = germ.maxX;
-        germ.dir = -1;
-      } else if (germ.x <= germ.minX) {
-        germ.x = germ.minX;
-        germ.dir = 1;
+    // Move jellyfish & check collision
+    for (const jelly of path3State.jellies) {
+      jelly.x += jelly.dir * jelly.speed * dt;
+      if (jelly.x >= jelly.maxX) {
+        jelly.x = jelly.maxX;
+        jelly.dir = -1;
+      } else if (jelly.x <= jelly.minX) {
+        jelly.x = jelly.minX;
+        jelly.dir = 1;
       }
 
-      if (distance(player.x, player.y, germ.x, germ.y) <= 12) {
+      if (distance(player.x, player.y, jelly.x, jelly.y) <= 12) {
         player.x = 160;
         player.y = 192;
-        setStatus("Bumped a germ! Back to entrance (vials kept)", 1.6);
+        setStatus("Stung by a jellyfish! Back to entrance (catch kept)", 1.6);
       }
     }
 
     if (
       !path3State.finished &&
-      path3State.syringeFilled &&
+      path3State.basketReady &&
       player.y <= 48 &&
       Math.abs(player.x - 160) <= 42
     ) {
@@ -981,8 +1000,8 @@ function drawPlayer(colors) {
   const held =
     currentRoom === "path2"
       ? path2State.holding
-      : currentRoom === "path3" && path3State.syringeFilled
-        ? "SYRINGE"
+      : currentRoom === "path3" && path3State.basketReady
+        ? "SEAFOOD"
         : null;
 
   if (held) {
@@ -1034,10 +1053,10 @@ function renderRoom() {
           ? `HOLD: ${path2State.holding}`
           : path2State.stage.toUpperCase();
   } else if (currentRoom === "path3") {
-    leftText = "PATH 3: SYRINGE";
-    rightText = path3State.syringeFilled
-      ? "DOSE READY"
-      : `VIALS ${path3State.collected}/3`;
+    leftText = "PATH 3: SEAFOOD";
+    rightText = path3State.basketReady
+      ? "CATCH READY"
+      : `CATCH ${path3State.collected}/3`;
   }
 
   ctx.textAlign = "left";
@@ -1183,29 +1202,38 @@ function renderRoom() {
     ctx.fillStyle = colors.fg;
     ctx.fillText("SOIL", 160, 143);
   } else if (currentRoom === "path3") {
-    drawFinishLine(path3State.syringeFilled, colors);
+    drawFinishLine(path3State.basketReady, colors);
     drawExitMat(colors);
 
-    // Syringe Workbench
-    drawBox(40, 146, 28, 24, "", colors, path3State.syringeFilled);
-    drawSprite(ctx, "syringe", 54, 158, 2, colors);
+    // Subtle ocean ripple lines
+    ctx.fillStyle = colors.muted;
+    for (let wy = 68; wy <= 178; wy += 28) {
+      for (let wx = 26; wx <= 274; wx += 36) {
+        ctx.fillRect(wx, wy, 10, 1);
+        ctx.fillRect(wx + 12, wy + 2, 8, 1);
+      }
+    }
+
+    // Seafood Basket
+    drawBox(40, 146, 28, 24, "", colors, path3State.basketReady);
+    drawSprite(ctx, "seafood", 54, 158, 2, colors);
     ctx.fillStyle = colors.fg;
     ctx.font = `800 7px ${UI_FONT}`;
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
-    ctx.fillText("SYRINGE", 54, 179);
+    ctx.fillText("BASKET", 54, 179);
 
-    // Lab vials
-    for (const v of path3State.vials) {
-      if (v.taken) continue;
-      drawSprite(ctx, "vial", v.x, v.y, 2, colors);
+    // Seafood catches
+    for (const item of path3State.catches) {
+      if (item.taken) continue;
+      drawSprite(ctx, item.sprite, item.x, item.y, 2, colors);
       ctx.fillStyle = colors.fg;
-      ctx.fillText(v.label, v.x, v.y + 15);
+      ctx.fillText(item.label, item.x, item.y + 15);
     }
 
-    // Patrolling germs
-    for (const germ of path3State.germs) {
-      drawSprite(ctx, "germ", germ.x, germ.y, 2, colors);
+    // Patrolling jellyfish
+    for (const jelly of path3State.jellies) {
+      drawSprite(ctx, "jelly", jelly.x, jelly.y, 2, colors);
     }
   }
 

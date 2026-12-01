@@ -467,16 +467,16 @@ html[data-theme="light"] .icon-moon {
   color: var(--fg);
 }
 
-/* Minimalist Claw Machine Page */
-.claw-container {
-  padding: 68px 18px 44px;
+/* 2D Walking Mini Game Page */
+.walk-container {
+  padding: 66px 18px 44px;
   min-height: 100svh;
   display: flex;
   flex-direction: column;
 }
 
-.claw-container .game-topbar {
-  margin-bottom: 14px;
+.walk-container .game-topbar {
+  margin-bottom: 12px;
 }
 
 .game-topbar {
@@ -511,14 +511,14 @@ html[data-theme="light"] .icon-moon {
   padding: 4px 8px;
 }
 
-.claw-cabinet {
+.walk-cabinet {
   border: 1.5px solid var(--fg);
   border-radius: 0;
   background-color: var(--bg);
-  padding: 12px;
+  padding: 10px;
 }
 
-.claw-screen-wrap {
+.walk-screen-wrap {
   border: 1px solid var(--border-bw);
   background-color: var(--bg);
   width: 100%;
@@ -526,86 +526,98 @@ html[data-theme="light"] .icon-moon {
   overflow: hidden;
 }
 
-#clawCanvas {
+#gameCanvas {
   display: block;
   width: 100%;
   height: 100%;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
 }
 
-.claw-status {
-  margin-top: 10px;
+.walk-status {
+  margin-top: 8px;
   font-family: var(--font-ui);
   font-size: 0.82rem;
   font-weight: 700;
   letter-spacing: 0.02em;
   text-align: center;
-  color: var(--fg-muted);
+  color: var(--fg);
   min-height: 20px;
 }
 
-.claw-controls {
+.walk-controls {
   margin-top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.dpad {
   display: grid;
-  grid-template-columns: 1fr 1.4fr 1fr;
-  gap: 8px;
+  grid-template-columns: repeat(3, 44px);
+  grid-template-rows: repeat(2, 44px);
+  gap: 4px;
 }
 
-.claw-btn-arrow {
-  font-size: 1.25rem;
-  letter-spacing: 0;
+.dpad-spacer {
+  display: block;
 }
 
-.claw-btn {
-  height: 58px;
+.dpad-btn,
+.act-btn {
   border: 1.5px solid var(--fg);
   border-radius: 0;
-  background-color: var(--bg);
-  color: var(--fg);
   font-family: var(--font-ui);
-  font-size: 0.98rem;
   font-weight: 900;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   cursor: pointer;
   user-select: none;
   -webkit-user-select: none;
   touch-action: none;
   -webkit-tap-highlight-color: transparent;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
 }
 
-.claw-btn-primary {
+.dpad-btn {
+  width: 44px;
+  height: 44px;
+  background-color: var(--bg);
+  color: var(--fg);
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.dpad-btn.is-pressed,
+.dpad-btn:active {
   background-color: var(--fg);
   color: var(--bg);
 }
 
-.claw-btn.is-pressed,
-.claw-btn:active {
+.act-btn {
+  width: 92px;
+  height: 92px;
   background-color: var(--fg);
   color: var(--bg);
+  font-size: 1rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
 }
 
-.claw-btn-primary.is-pressed,
-.claw-btn-primary:active {
+.act-btn.is-pressed,
+.act-btn:active {
   background-color: var(--bg);
   color: var(--fg);
 }
 
-.claw-btn:disabled {
-  opacity: 0.45;
-  cursor: default;
-}
-
-/* Prize Quote Reveal Box */
+/* Finish Line Phrase Card */
 .prize-card {
-  margin-top: 14px;
+  margin-top: 12px;
   border: 1px solid var(--border-bw);
   border-left: 3px solid var(--fg);
   border-radius: 0;
   background-color: var(--bg);
-  padding: 16px;
-  min-height: 106px;
+  padding: 14px 16px;
+  min-height: 98px;
   display: flex;
   align-items: center;
 }
@@ -613,7 +625,7 @@ html[data-theme="light"] .icon-moon {
 .prize-empty {
   width: 100%;
   font-family: var(--font-ui);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   font-weight: 600;
   color: var(--fg-muted);
   text-align: center;
@@ -629,10 +641,10 @@ html[data-theme="light"] .icon-moon {
   display: flex;
   align-items: center;
   gap: 12px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
 
-#prizePreview {
+#phrasePreview {
   flex-shrink: 0;
   width: 36px;
   height: 36px;
@@ -658,7 +670,7 @@ html[data-theme="light"] .icon-moon {
 
 .prize-name {
   font-family: var(--font-ui);
-  font-size: 1rem;
+  font-size: 0.98rem;
   font-weight: 900;
   color: var(--fg);
   line-height: 1.15;
@@ -666,16 +678,16 @@ html[data-theme="light"] .icon-moon {
 
 .prize-quote {
   font-family: var(--font-story);
-  font-size: 0.98rem;
-  line-height: 1.62;
+  font-size: 0.96rem;
+  line-height: 1.6;
   color: var(--fg-soft);
 }
 
-/* #1 - #8 Recap Grid */
-.claw-collection-grid {
-  margin-top: 14px;
+/* #1 - #3 Paths Recap Grid */
+.paths-recap-grid {
+  margin-top: 12px;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 6px;
 }
 

@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Claw Machine — Mini Game</title>
+  <title>3 Paths — Mini Game</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -18,7 +18,7 @@
     <div class="header-inner">
       <a href="index.html" class="brand" aria-label="Back to Story">
         <span class="header-title">
-          <span class="header-base">Claw Machine</span>
+          <span class="header-base">3 Paths</span>
           <span class="header-chapter visible">• Mini Game</span>
         </span>
       </a>
@@ -68,87 +68,109 @@
       </button>
     </div>
     <div class="progress-track" aria-hidden="true">
-      <div class="progress-fill" id="clawProgressFill"></div>
+      <div class="progress-fill" id="walkProgressFill"></div>
     </div>
   </header>
 
-  <main class="reader-container claw-container">
+  <main class="reader-container walk-container">
     <div class="game-topbar">
       <a href="index.html" class="game-back-link">← Back to Story</a>
-      <span class="game-unlock-count" id="unlockCount">Prizes: 0 / 8</span>
+      <span class="game-unlock-count" id="unlockCount">Paths: 0 / 3</span>
     </div>
 
-    <!-- Arcade Claw Cabinet -->
-    <section class="claw-cabinet" aria-label="Minimalist Claw Machine">
-      <div class="claw-screen-wrap">
+    <!-- 2D Pixel Game Screen & Controls -->
+    <section class="walk-cabinet" aria-label="2D Walking Mini Game">
+      <div class="walk-screen-wrap">
         <canvas
-          id="clawCanvas"
-          width="320"
-          height="240"
-          aria-label="Pixel claw machine screen"
+          id="gameCanvas"
+          width="960"
+          height="720"
+          aria-label="2D walking game screen"
         ></canvas>
       </div>
 
-      <p class="claw-status" id="clawStatus">
-        Hold ← or → to aim, then tap DROP ↓
+      <p class="walk-status" id="walkStatus">
+        Entrance — pick a blind path (Left, Up, or Right)
       </p>
 
-      <!-- Arcade Controls (Touch + Keyboard) -->
-      <div class="claw-controls">
+      <!-- Mobile D-Pad + ACT Button -->
+      <div class="walk-controls">
+        <div class="dpad" aria-label="Directional pad">
+          <span class="dpad-spacer" aria-hidden="true"></span>
+          <button
+            type="button"
+            class="dpad-btn"
+            id="btnUp"
+            aria-label="Walk up"
+          >
+            ↑
+          </button>
+          <span class="dpad-spacer" aria-hidden="true"></span>
+
+          <button
+            type="button"
+            class="dpad-btn"
+            id="btnLeft"
+            aria-label="Walk left"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="dpad-btn"
+            id="btnDown"
+            aria-label="Walk down"
+          >
+            ↓
+          </button>
+          <button
+            type="button"
+            class="dpad-btn"
+            id="btnRight"
+            aria-label="Walk right"
+          >
+            →
+          </button>
+        </div>
+
         <button
           type="button"
-          class="claw-btn claw-btn-arrow"
-          id="moveLeftBtn"
-          aria-label="Move claw left"
+          class="act-btn"
+          id="btnAct"
+          aria-label="Interact"
         >
-          ←
-        </button>
-        <button
-          type="button"
-          class="claw-btn claw-btn-primary"
-          id="dropBtn"
-          aria-label="Drop claw"
-        >
-          DROP ↓
-        </button>
-        <button
-          type="button"
-          class="claw-btn claw-btn-arrow"
-          id="moveRightBtn"
-          aria-label="Move claw right"
-        >
-          →
+          ACT
         </button>
       </div>
     </section>
 
-    <!-- Opened Ball / Prize Quote Card -->
-    <section class="prize-card" id="prizeCard" aria-live="polite">
-      <div class="prize-empty" id="prizeEmpty">
-        Grab a pixel cat, star, plushie, or capsule ball to open its quote.
+    <!-- Finish Line Phrase / Pickup Line Card -->
+    <section class="prize-card" id="phraseCard" aria-live="polite">
+      <div class="prize-empty" id="phraseEmpty">
+        Clear any of the 3 paths and cross its FINISH line to unlock a phrase.
       </div>
-      <div class="prize-content" id="prizeContent" hidden>
+      <div class="prize-content" id="phraseContent" hidden>
         <div class="prize-header">
           <canvas
-            id="prizePreview"
-            width="36"
-            height="36"
+            id="phrasePreview"
+            width="108"
+            height="108"
             aria-hidden="true"
           ></canvas>
           <div class="prize-meta">
-            <span class="prize-tag" id="prizeTag">PRIZE #1</span>
-            <h2 class="prize-name" id="prizeName">Pixel Cat</h2>
+            <span class="prize-tag" id="phraseTag">PATH 01</span>
+            <h2 class="prize-name" id="phraseTitle">ChocoDip Ice Cream</h2>
           </div>
         </div>
-        <p class="prize-quote" id="prizeQuote"></p>
+        <p class="prize-quote" id="phraseText"></p>
       </div>
     </section>
 
-    <!-- #1 - #8 Recap Grid -->
+    <!-- #1 - #3 Path Recap Grid -->
     <div
-      class="claw-collection-grid"
-      id="collectionGrid"
-      aria-label="Collected prizes recap"
+      class="paths-recap-grid"
+      id="pathsRecapGrid"
+      aria-label="Completed paths recap"
     ></div>
   </main>
 
